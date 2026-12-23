@@ -1,0 +1,6 @@
+Thinking…
+
+⏺ Running 1 shell command: ls -la
+  ⎿  done
+
+esc to interrupt • 12s • ↓

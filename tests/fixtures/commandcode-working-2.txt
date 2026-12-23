@@ -1,0 +1,4 @@
+⏺ Read(src/main.rs)
+  ⎿  read 120 lines
+
+ctrl+c to interrupt • 4s • ↓

@@ -1,0 +1,4 @@
+Waiting for shell command permission...
+
+  ls -la
+  Allow this command?

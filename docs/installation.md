@@ -65,7 +65,9 @@ Clone the repo and add `run-shell /path/to/agenmux/agenmux.tmux` to
 [Rex › Setup](rex.md#setup) instead.
 
 Requirements: git and bash for the installer, plus tmux, Rex (macOS), or both;
-tmux and bash for TPM/bootstrap. `curl` and `tar` enable the
+tmux and bash for TPM/bootstrap. **tmux 3.7 or newer** is required: setup installs
+hook slots by array index (e.g. `window-resized[42]`), which older tmux (3.2a and
+below) rejects with `invalid option`. `curl` and `tar` enable the
 automatic native download; without them, Cargo builds it when available. No
 required build step on a supported release platform. A Nerd Font is recommended
 for private-use UI icons; the interactive installer prints a visual font check,

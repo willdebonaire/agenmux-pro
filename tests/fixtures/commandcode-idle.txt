@@ -1,0 +1,8 @@
+# Command Code v1.100.1
+# models: deepseek-v4-flash-(latest) with thinking off · taste-1
+# /home/user/projects/demo
+
+──────────────────────────────────────────────────────────────────────────────
+❯ Ask your question...
+──────────────────────────────────────────────────────────────────────────────
+  ? for shortcuts · taste on
