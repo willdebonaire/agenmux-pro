@@ -1971,14 +1971,14 @@ esac
             .unwrap()
     };
     let clear = || {
-        for key in ["A", "e", "L", "P"] {
+        for key in ["|", "e", "L", "P"] {
             tmux.assert_tmux(&["unbind-key", key]);
         }
     };
     clear();
     app_file(&tmux, "[keys.prefix]\ntoggle=['invalid']");
     assert_success(bootstrap(), "launchers do not parse TOML");
-    assert!(tmux.binding("prefix", "A").contains("activate ''"));
+    assert!(tmux.binding("prefix", "|").contains("activate ''"));
     assert!(tmux.binding("prefix", "e").contains("activate 'popup'"));
     assert_eq!(
         tmux.text(&["show-options", "-gq", "@agenmux-prefix-owned"]),

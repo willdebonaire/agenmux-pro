@@ -18,7 +18,7 @@ in Rex is kept for later sidebars.
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `@agenmux-key` | `A` | Main launcher (`prefix + key`); empty disables it |
+| `@agenmux-key` | `\|` | Main launcher (`prefix + key`); empty disables it |
 | `@agenmux-popup-key` | `e` | Popup launcher; empty disables it |
 | `@agenmux-display` | `split` | What the main key opens: `split` (sidebar) or `popup` |
 | `@agenmux-width` | `30` sidebar, `40` popup | Width in cells |

@@ -40,7 +40,7 @@ the exact checkout and tmux 3.7b, then runs the release and real-tmux sanity
 checks. `container-use` bind-mounts the current checkout, builds
 it in an isolated target directory, and attaches to a disposable tmux session
 starting in a real shell with a mock Codex agent in a second window. Press
-`prefix + A` to exercise the sidebar, then use
+`prefix + |` to exercise the sidebar, then use
 `cc` for a window or `cs` for a session. `container-install` instead starts a
 clean disposable HOME and runs the public website installer in its shell so its
 prompts, clone, binary verification, tmux.conf update, and reload can be exercised

@@ -65,8 +65,23 @@ it skips this install, or the last failure.
 
 ## Known limits
 
+- **`setup failed: tmux: invalid option: window-resized[42]`:** the tmux server
+  is older than 3.7. Setup installs hook slots by array index, which tmux 3.2a
+  and below reject. Upgrade tmux to 3.7 or newer (build from source with
+  `libevent-dev`, `libncurses-dev`, and `bison`), then reload the config. Note
+  the *running server* must be restarted on the new binary for its hooks to
+  work, not just the client.
+- **No engine on a fork/untagged checkout:** `install-bin.sh` downloads a
+  verified release only when the checkout is exactly at its `Cargo.toml` tag
+  (`source_is_release=1`). A fork branch that is behind/ahead of the tag (or has
+  no tags) instead requires `cargo build --release`. To use the released engine
+  without a Rust toolchain, fetch it with
+  `bash scripts/install-bin.sh fetch v0.9.3 /tmp/pkg` (using the version from
+  `scripts/version.sh tag`), copy `target/release/agenmux` over the checkout's
+  `target/release/agenmux`, and write the tag plus current `git rev-parse HEAD`
+  into `target/release/.agenmux-version` so `engine_current` accepts it.
 - After a tmux server restart through a session-restore tool, restored sidebar
-  panes may return as idle shells. Press `prefix+A` to remove them and reopen
+  panes may return as idle shells. Press `prefix+|` to remove them and reopen
   the sidebar. The original per-window layout cannot be recovered.
 - State is inferred from what's on screen; transient redraws can flicker
   (the sidebar debounces transitions to idle by one tick).

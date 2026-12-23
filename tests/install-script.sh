@@ -28,7 +28,7 @@ check() {
 # in the data dir
 sh "$DIR/install.sh" >/dev/null && sh "$DIR/install.sh" >/dev/null
 check fresh-conf "$(cat "$home/.tmux.conf")" \
-  "$(printf "set -g @agenmux-key 'A'\nset -g @agenmux-popup-key 'a'\nrun-shell \"~/.local/share/agenmux/agenmux.tmux\"")"
+  "$(printf "set -g @agenmux-key '|'\nset -g @agenmux-popup-key 'a'\nrun-shell \"~/.local/share/agenmux/agenmux.tmux\"")"
 check clone "$([ -x "$home/.local/share/agenmux/agenmux.tmux" ] && echo yes)" yes
 check config-dir "$([ -d "$home/.config/agenmux/agents" ] && echo yes)" yes
 check command-link "$(readlink "$home/.local/bin/agenmux")" "$home/.local/share/agenmux/target/release/agenmux"
@@ -79,7 +79,7 @@ mkdir -p "$home/.tmux/plugins/tpm"
 printf 'set -g mouse on\nrun "~/.tmux/plugins/tpm/tpm"\n' >"$home/.tmux.conf"
 sh "$DIR/install.sh" >/dev/null && sh "$DIR/install.sh" >/dev/null
 check tpm-conf "$(cat "$home/.tmux.conf")" \
-  "$(printf "set -g mouse on\nrun \"~/.tmux/plugins/tpm/tpm\"\nset -g @agenmux-key 'A'\nset -g @agenmux-popup-key 'a'\nrun-shell \"~/.local/share/agenmux/agenmux.tmux\"")"
+  "$(printf "set -g mouse on\nrun \"~/.tmux/plugins/tpm/tpm\"\nset -g @agenmux-key '|'\nset -g @agenmux-popup-key 'a'\nrun-shell \"~/.local/share/agenmux/agenmux.tmux\"")"
 check tpm-no-copy "$([ -e "$home/.tmux/plugins/agenmux" ] || echo absent)" absent
 
 # a dotfiles symlink stays a symlink; the lines land in its target

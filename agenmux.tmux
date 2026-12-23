@@ -105,7 +105,7 @@ install_launcher() {
     return 1
   }
 }
-install_launcher "$(option @agenmux-key A)" \
+install_launcher "$(option @agenmux-key '|')" \
   "bash #{q:@agenmux-plugin-dir}/agenmux.tmux activate '' #{q:client_name}" || exit $?
 install_launcher "$(option @agenmux-popup-key e)" \
   "bash #{q:@agenmux-plugin-dir}/agenmux.tmux activate 'popup' #{q:client_name}" || exit $?
