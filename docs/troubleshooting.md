@@ -81,7 +81,7 @@ it skips this install, or the last failure.
   `target/release/agenmux`, and write the tag plus current `git rev-parse HEAD`
   into `target/release/.agenmux-version` so `engine_current` accepts it.
 - After a tmux server restart through a session-restore tool, restored sidebar
-  panes may return as idle shells. Press `prefix+|` to remove them and reopen
+  panes may return as idle shells. Press `Shift+\` to remove them and reopen
   the sidebar. The original per-window layout cannot be recovered.
 - State is inferred from what's on screen; transient redraws can flicker
   (the sidebar debounces transitions to idle by one tick).

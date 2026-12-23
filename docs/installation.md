@@ -17,7 +17,7 @@ offers to symlink the `agenmux` command into `~/.local/bin`, printing the PATH
 line to add if that directory is not on your PATH. Then it sets up each
 multiplexer you chose:
 
-- **tmux**: asks for the launcher keys (default `prefix + |` sidebar,
+- **tmux**: asks for the launcher keys (default `Shift+\` sidebar,
   `prefix + a` popup), shows the lines it wants in your tmux.conf (a
   `run-shell` line, also with TPM), writes them once you confirm, and reloads
   tmux. When tmux is running, it first installs the native engine with a
@@ -51,7 +51,7 @@ into its own plugin directory instead:
 set -g @plugin 'snirt/agenmux'
 ```
 
-Press `prefix + I` to install, then `prefix + |` to open the sidebar. The
+Press `prefix + I` to install, then `Shift+\` to open the sidebar. The
 plugin downloads and verifies the Rust engine for your platform in the
 background. If you toggle before installation
 finishes, that first activation waits for the same installer; a failed download

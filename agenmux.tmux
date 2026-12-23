@@ -97,17 +97,17 @@ fi
 # time, not by interpolating them into shell or tmux command-language text.
 tmux set-option -g @agenmux-plugin-dir "$CURRENT_DIR" || exit $?
 install_launcher() {
-  local key="$1" action="$2"
+  local table="$1" key="$2" action="$3"
   [ -n "$key" ] || return 0
   [ "$key" != ';' ] || key='\;'
-  tmux bind-key -T prefix "$key" run-shell -b "$action" || {
+  tmux bind-key -T "$table" "$key" run-shell -b "$action" || {
     tmux display-message 'agenmux: launcher binding failed; check @agenmux-key and @agenmux-popup-key' 2>/dev/null || true
     return 1
   }
 }
-install_launcher "$(option @agenmux-key '|')" \
+install_launcher root "$(option @agenmux-key '|')" \
   "bash #{q:@agenmux-plugin-dir}/agenmux.tmux activate '' #{q:client_name}" || exit $?
-install_launcher "$(option @agenmux-popup-key e)" \
+install_launcher prefix "$(option @agenmux-popup-key e)" \
   "bash #{q:@agenmux-plugin-dir}/agenmux.tmux activate 'popup' #{q:client_name}" || exit $?
 
 # Only a verified engine performs application setup and validation.

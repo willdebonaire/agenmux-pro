@@ -18,7 +18,7 @@ in Rex is kept for later sidebars.
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `@agenmux-key` | `\|` | Main launcher (`prefix + key`); empty disables it |
+| `@agenmux-key` | `\|` | Main launcher (direct key, no prefix, e.g. `Shift+\`); empty disables it |
 | `@agenmux-popup-key` | `e` | Popup launcher; empty disables it |
 | `@agenmux-display` | `split` | What the main key opens: `split` (sidebar) or `popup` |
 | `@agenmux-width` | `30` sidebar, `40` popup | Width in cells |
@@ -31,11 +31,13 @@ in Rex is kept for later sidebars.
 ### Launcher keys
 
 - Launcher keys live only in tmux options; `config.toml` has no `keys.prefix`.
-- Set custom keys **before** the TPM line, e.g. `set -g @agenmux-key 'E'`, then
+- The sidebar key (`@agenmux-key`) is bound directly, with no prefix; the popup
+  key (`@agenmux-popup-key`) is pressed after the tmux prefix.
+- Set custom keys **before** the TPM line, e.g. `set -g @agenmux-key '|'`, then
   reload tmux.
 - Normal tmux rules apply: the last binding of a key wins.
 - Changing or clearing an option doesn't remove the old binding. Run
-  `unbind-key A` (or your old key) and reload.
+  `unbind-key -T root '|'` (or `unbind-key <old key>`) and reload.
 - An invalid `config.toml` never stops the launchers from installing.
 
 To bind the keys yourself, clear both options before TPM and call the plugin
@@ -46,7 +48,7 @@ set -g @agenmux-key ''
 set -g @agenmux-popup-key ''
 # plugin declarations, then:
 run '~/.tmux/plugins/tpm/tpm'
-bind-key A run-shell -b "bash #{q:@agenmux-plugin-dir}/agenmux.tmux activate '' #{q:client_name}"
+bind-key -T root '|' run-shell -b "bash #{q:@agenmux-plugin-dir}/agenmux.tmux activate '' #{q:client_name}"
 bind-key e run-shell -b "bash #{q:@agenmux-plugin-dir}/agenmux.tmux activate 'popup' #{q:client_name}"
 ```
 

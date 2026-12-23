@@ -492,7 +492,7 @@ setup_tmux() {
   else
     # run-shell, never TPM's @plugin: TPM would clone a second, tmux-only copy.
     plugin="run-shell \"$(tilde "$DIR")/agenmux.tmux\""
-    printf '\n  Launcher keys, pressed after the tmux prefix:\n'
+    printf '\n  Launcher keys: sidebar is a direct key (no prefix), popup is pressed after the tmux prefix:\n'
     sidebar_key="$(ask_key "Sidebar toggle" '|')"
     popup_key="$(ask_key "Popup toggle" a)"
     [ "$sidebar_key" != "$popup_key" ] || die "sidebar and popup need different keys"

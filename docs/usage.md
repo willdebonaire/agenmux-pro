@@ -1,6 +1,6 @@
 # Usage
 
-Press `prefix + |` to open the sidebar, or to move into it when it is already
+Press `Shift+\` to open the sidebar, or to move into it when it is already
 open. It lists every tmux session, window, and pane, with agent state inline.
 
 This page describes tmux. Rex (beta, macOS) works the same with its own keys
@@ -207,7 +207,7 @@ and stays empty when no agents are running.
 
 - `prefix + e` opens the same view in a floating popup (the installer suggests
   `prefix + a`).
-- To make `prefix + |` open the popup too, set `@agenmux-display popup` or
+- To make `Shift+\` open the popup too, set `@agenmux-display popup` or
   `display.mode = "popup"`.
 - Close it with `q` or `Esc`. The popup holds the client, so there is no outside
   toggle.

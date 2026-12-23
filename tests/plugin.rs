@@ -1971,14 +1971,15 @@ esac
             .unwrap()
     };
     let clear = || {
-        for key in ["|", "e", "L", "P"] {
+        tmux.assert_tmux(&["unbind-key", "-T", "root", "|"]);
+        for key in ["e", "L", "P"] {
             tmux.assert_tmux(&["unbind-key", key]);
         }
     };
     clear();
     app_file(&tmux, "[keys.prefix]\ntoggle=['invalid']");
     assert_success(bootstrap(), "launchers do not parse TOML");
-    assert!(tmux.binding("prefix", "|").contains("activate ''"));
+    assert!(tmux.binding("root", "|").contains("activate ''"));
     assert!(tmux.binding("prefix", "e").contains("activate 'popup'"));
     assert_eq!(
         tmux.text(&["show-options", "-gq", "@agenmux-prefix-owned"]),
@@ -1988,7 +1989,7 @@ esac
     tmux.assert_tmux(&["set-option", "-g", "@agents-mon-key", "L"]);
     tmux.assert_tmux(&["set-option", "-g", "@agents-mon-popup-key", "P"]);
     assert_success(bootstrap(), "legacy launchers");
-    assert!(tmux.binding("prefix", "L").contains("activate ''"));
+    assert!(tmux.binding("root", "L").contains("activate ''"));
     assert!(tmux.binding("prefix", "P").contains("activate 'popup'"));
     clear();
     tmux.assert_tmux(&["set-option", "-g", "@agents-mon-key", ""]);
@@ -2054,7 +2055,7 @@ esac
     tmux.assert_tmux(&["set-option", "-g", "@agenmux-popup-key", "e"]);
     std::fs::write(plugin.join("fail-setup"), "").unwrap();
     assert_eq!(bootstrap().status.code(), Some(2));
-    assert!(tmux.binding("prefix", "A").contains("activate ''"));
+    assert!(tmux.binding("root", "A").contains("activate ''"));
     assert!(tmux.binding("prefix", "e").contains("activate 'popup'"));
     std::fs::remove_file(plugin.join("fail-setup")).unwrap();
     let mut viewer = tmux.attach();
@@ -2064,12 +2065,12 @@ esac
             .is_empty()
     });
     let client = tmux.text(&["list-clients", "-F", "#{client_name}"]);
-    let fire = |key: &str| {
-        tmux.assert_tmux(&["switch-client", "-c", &client, "-T", "prefix"]);
+    let fire = |table: &str, key: &str| {
+        tmux.assert_tmux(&["switch-client", "-c", &client, "-T", table]);
         tmux.assert_tmux(&["send-keys", "-K", "-c", &client, key]);
     };
-    for (key, mode) in [("A", ""), ("e", "popup")] {
-        fire(key);
+    for (table, key, mode) in [("root", "A", ""), ("prefix", "e", "popup")] {
+        fire(table, key);
         let expected = format!("toggle\0{mode}\0{client}\0{}\0", plugin.display());
         tmux.wait_for(Duration::from_secs(3), || {
             std::fs::read(plugin.join("activation")).ok().as_deref() == Some(expected.as_bytes())
@@ -2109,7 +2110,7 @@ esac
 
     // Replacing a custom binary with an incompatible one must not execute it.
     std::fs::write(&engine, "#!/bin/sh\nbase=\"$(dirname \"$0\")\"\nif [ \"$1\" = --version ]; then touch \"$base/rejected-version\"; else touch \"$base/activation\"; fi\nexit 64\n").unwrap();
-    fire("A");
+    fire("root", "A");
     tmux.wait_for(Duration::from_secs(3), || {
         plugin.join("rejected-version").exists()
     });
@@ -2124,7 +2125,7 @@ esac
         "#!/bin/sh\ntouch \"$(dirname \"$0\")/../install-attempted\"\nexit 1\n",
     )
     .unwrap();
-    fire("e");
+    fire("prefix", "e");
     tmux.wait_for(Duration::from_secs(3), || {
         plugin.join("install-attempted").exists()
     });
@@ -2138,7 +2139,7 @@ esac
     std::fs::copy(env!("CARGO_BIN_EXE_agenmux"), &engine).unwrap();
     tmux.assert_tmux(&["set-option", "-g", "@agenmux-bin", engine.to_str().unwrap()]);
     assert_eq!(bootstrap().status.code(), Some(2));
-    assert!(tmux.binding("prefix", "A").contains("activate ''"));
+    assert!(tmux.binding("root", "A").contains("activate ''"));
     assert!(tmux.binding("prefix", "e").contains("activate 'popup'"));
     let before = tmux.keys();
     let hooks = tmux.text(&["show-hooks", "-g"]);

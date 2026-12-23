@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/3e27f143-3fb3-474a-8cfd-3568112fe2af
 curl -fsSL https://snirt.github.io/agenmux/install.sh | sh
 ```
 
-Open the sidebar with `prefix + |` in tmux or `Alt+S` in Rex. Press `/` to search, `Enter` to jump, and `u` to see what you recently closed. Rex support is in beta on macOS.
+Open the sidebar with `Shift+\` in tmux or `Alt+S` in Rex. Press `/` to search, `Enter` to jump, and `u` to see what you recently closed. Rex support is in beta on macOS.
 
 See [installation options](docs/installation.md) for TPM, manual setup, and upgrading from agents-mon.
 
